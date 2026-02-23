@@ -1,0 +1,65 @@
+/* پس‌زمینه کل سایت */
+body {
+  font-family: tahoma;
+  margin: 0;
+  text-align: center;
+  background: url('images/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  position: relative;
+}
+
+/* لایه شفاف برای خوانایی متن‌ها */
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(255,255,255,0.3);
+  z-index:-1;
+}
+
+/* مهارت‌ها بالای هدر */
+.skills{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:20px 0}
+.skill-box{width:120px;text-align:center}
+.skill-box img{width:50px;height:50px;display:block;margin:0 auto 5px auto}
+.skill-box span{display:block;font-weight:bold;margin-bottom:5px;font-size:14px}
+.skill-bar-small{width:100%;background:#ddd;border-radius:10px;overflow:hidden;height:8px}
+.skill-fill-small{width:0;height:100%;border-radius:10px;transition:width 1.5s ease-in-out}
+.green .skill-fill-small{background:#4caf50}
+.blue .skill-fill-small{background:#1a73e8}
+.yellow .skill-fill-small{background:#ffeb3b}
+
+/* Header */
+header{padding:50px 20px 20px 20px;background:transparent;text-align:center}
+header .header-logo{width:120px;height:auto;display:block;margin:0 auto 15px auto;border-radius:10px}
+header h1{color:blue}
+header p{font-size:18px}
+
+/* رزومه */
+#about{background:rgba(255,255,255,0.85);padding:40px 20px;border-radius:15px;margin:20px auto;max-width:1000px}
+.resume-container{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;margin:20px auto;max-width:1000px}
+.resume-card{background:#fff;border-radius:15px;box-shadow:0 5px 25px rgba(0,0,0,0.2);padding:25px 15px;width:220px;text-align:center;transition:transform 0.4s ease,box-shadow 0.4s ease;opacity:0;transform:translateY(30px);animation:fadeSlide 0.8s forwards}
+.resume-card:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 15px 35px rgba(0,0,0,0.3)}
+.resume-card .icon{font-size:45px;margin-bottom:10px}
+.resume-card h3{color:#1a73e8;margin-bottom:12px}
+.resume-card p{line-height:1.6;font-size:14px}
+@keyframes fadeSlide{to{opacity:1;transform:translateY(0)}}
+
+/* فرم تماس */
+#contact{background:rgba(255,255,255,0.85);padding:30px 20px;margin:20px auto;max-width:500px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.2)}
+#contact input,#contact textarea{padding:10px;margin:10px 0;width:95%;border-radius:8px;border:1px solid #ccc;font-size:14px;outline:none;transition:0.3s}
+#contact input:focus,#contact textarea:focus{border-color:#1a73e8;box-shadow:0 0 8px rgba(26,115,232,0.3)}
+#contact button{background:#1a73e8;color:white;border:none;padding:12px 25px;border-radius:10px;cursor:pointer;font-size:16px;transition:0.3s}
+#contact button:hover{background:#155ab6}
+#success-message{max-width:500px;margin:15px auto;padding:10px;background:#4caf50;color:white;border-radius:10px;text-align:center;font-weight:bold}
+
+/* Footer */
+footer{background:#333;color:white;padding:10px 0;margin-top:20px}
+
+/* ریسپانسیو موبایل */
+@media (max-width:600px){
+  .resume-container{flex-direction:column;align-items:center}
+  .resume-card{width:90%}
+  #contact input,#contact textarea{width:95%}
+}
